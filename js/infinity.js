@@ -145,6 +145,7 @@
         player.in.infinityPointsToGet = player.in.infinityPointsToGet.mul(buyableEffect("st", 301))
         if (player.matosLair.milestone[25] > 0) player.in.infinityPointsToGet = player.in.infinityPointsToGet.mul("1e600")
         player.in.infinityPointsToGet = player.in.infinityPointsToGet.mul(player.i.pylonPassiveEffect)
+        if (typeof getRcLevel === "function" && getRcLevel(113) > 0) player.in.infinityPointsToGet = player.in.infinityPointsToGet.mul(Decimal.pow(1.01, getRcLevel(113)))
 
         // POWER MODIFIERS
         player.in.infinityPointsToGet = player.in.infinityPointsToGet.pow(player.co.cores.infinity.effect[1])

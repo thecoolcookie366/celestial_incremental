@@ -439,7 +439,7 @@ addUniverse("UZ", {
         }
         return style
     },
-    uniShown() { return false && !player.sma.inStarmetalChallenge },
+    uniShown() { return player.points.layer >= 1.79e+308 && !player.sma.inStarmetalChallenge },
     disabled() {return false}
 })
 
@@ -462,4 +462,26 @@ addUniverse("PF", {
         return style
     },
     uniShown() { return false && !player.sma.inStarmetalChallenge },
+})
+
+addUniverse("RM", {
+    name: "Universe η<br>Rarity Merging",
+    symbol: "η",
+    tree: [["rmg"], ["rr"], ["rmc"], ["rmf"]],
+    nodeStyle() {
+        let style = {
+            background: "linear-gradient(45deg, #ff0000, #000000, #0000ff)",
+            backgroundOrigin: "border-box",
+            borderColor: "#800080",
+            color: "#ffffff",
+        }
+        if (player.universe == "RM") {
+            style.outline = "2px solid white"
+            style.outlineOffset = "-2px"
+            style.borderWidth = "5px"
+        }
+        return style
+    },
+    uniShown() { return true && !player.sma.inStarmetalChallenge }, // cookie, do you know what you're doing? - cookie
+    disabled() { return false }
 })

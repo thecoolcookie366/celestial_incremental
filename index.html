@@ -44,18 +44,19 @@
 		<div class="uiHolder" v-if="!player.hideMenu" v-bind:style="!player.startedGame || player.tab == 'c' ?{'left':'-110%'}:{'left':'0px'}">
 			<div class="uniHolder themeTrack">
 				<button class="uniButton" v-if="uniShown('U1')" v-bind:style="universes.U1.nodeStyle()" :disabled="uniPaused('U1')" onclick="player.universe='U1'"><span class="buttonText">1</span></button>
-				<button class="uniButton" v-if="uniShown('UA')" v-bind:style="universes.UA.nodeStyle()" :disabled="uniPaused('UA')" onclick="player.universe='UA'"><span class="buttonText">α</span></button>
- 				<button class="uniButton" v-if="uniShown('U2')" v-bind:style="universes.U2.nodeStyle()" :disabled="uniPaused('U2')" onclick="player.universe='U2'"><span class="buttonText">2</span></button>
- 				<button class="uniButton" v-if="uniShown('A1')" v-bind:style="universes.A1.nodeStyle()" :disabled="uniPaused('A1')" onclick="player.universe='A1'"><span class="buttonText">A1</span></button>
+				<button class="uniButton" v-if="uniShown('U2')" v-bind:style="universes.U2.nodeStyle()" :disabled="uniPaused('U2')" onclick="player.universe='U2'"><span class="buttonText">2</span></button>
+				<button class="uniButton" v-if="uniShown('U3')" v-bind:style="universes.U3.nodeStyle()" :disabled="uniPaused('U3')" onclick="player.universe='U3'"><span class="buttonText">3</span></button>
+				<button class="uniButton" v-if="uniShown('A1')" v-bind:style="universes.A1.nodeStyle()" :disabled="uniPaused('A1')" onclick="player.universe='A1'"><span class="buttonText">A1</span></button>
 				<button class="uniButton" v-if="uniShown('A2')" v-bind:style="universes.A2.nodeStyle()" :disabled="uniPaused('A2')" onclick="player.universe='A2'"><span class="buttonText">A2</span></button>
- 				<button class="uniButton" v-if="uniShown('U3')" v-bind:style="universes.U3.nodeStyle()" :disabled="uniPaused('U3')" onclick="player.universe='U3'"><span class="buttonText">3</span></button>
+				<button class="uniButton" v-if="uniShown('D1')" v-bind:style="universes.D1.nodeStyle()" :disabled="uniPaused('D1')" onclick="player.universe='D1'"><span class="buttonText">D1</span></button>
+				<button class="uniButton" v-if="uniShown('AD1')" v-bind:style="universes.AD1.nodeStyle()" :disabled="uniPaused('AD1')" onclick="player.universe='AD1'"><span class="buttonText">AD1</span></button>
+				<button class="uniButton" v-if="uniShown('UA')" v-bind:style="universes.UA.nodeStyle()" :disabled="uniPaused('UA')" onclick="player.universe='UA'"><span class="buttonText">α</span></button>
 				<button class="uniButton" v-if="uniShown('UB')" v-bind:style="universes.UB.nodeStyle()" :disabled="uniPaused('UB')" onclick="player.universe='UB'"><span class="buttonText">β</span></button>
- 				<button class="uniButton" v-if="uniShown('D1')" v-bind:style="universes.D1.nodeStyle()" onclick="player.universe='D1'"><span class="buttonText">D1</span></button>
- 				<button class="uniButton" v-if="uniShown('AD1')" v-bind:style="universes.AD1.nodeStyle()" onclick="player.universe='AD1'"><span class="buttonText">AD1</span></button>
-				<button class="uniButton" v-if="uniShown('CH')" v-bind:style="universes.CH.nodeStyle()" onclick="player.universe='CH'"><span class="buttonText">γ</span></button>
+				<button class="uniButton" v-if="uniShown('CH')" v-bind:style="universes.CH.nodeStyle()" :disabled="uniPaused('CH')" onclick="player.universe='CH'"><span class="buttonText">γ</span></button>
 				<button class="uniButton" v-if="uniShown('UD')" v-bind:style="universes.UD.nodeStyle()" :disabled="uniPaused('UD')" onclick="player.universe='UD'"><span class="buttonText">δ</span></button>
 				<button class="uniButton" v-if="uniShown('DS')" v-bind:style="universes.DS.nodeStyle()" :disabled="uniPaused('DS')" onclick="player.universe='DS'"><span class="buttonText">ε</span></button>
 				<button class="uniButton" v-if="uniShown('UZ')" v-bind:style="universes.UZ.nodeStyle()" :disabled="uniPaused('UZ')" onclick="player.universe='UZ'"><span class="buttonText">ζ</span></button>
+				<button class="uniButton" v-if="uniShown('RM')" v-bind:style="universes.RM.nodeStyle()" :disabled="uniPaused('RM')" onclick="player.universe='RM'"><span class="buttonText">η</span></button>
 			</div>
 			<div class="layerHolder themeTrack">
 				<div v-bind:class="{titleHolder:true}">

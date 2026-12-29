@@ -79,6 +79,7 @@
         player.s.singularityPointsToGet = player.s.singularityPointsToGet.mul(levelableEffect("ir", 1)[1])
         player.s.singularityPointsToGet = player.s.singularityPointsToGet.mul(player.in.pylonPassiveEffect)
         player.s.singularityPointsToGet = player.s.singularityPointsToGet.mul(player.s.pylonPassiveEffect)
+        if (typeof getRcLevel === "function" && getRcLevel(114) > 0) player.s.singularityPointsToGet = player.s.singularityPointsToGet.mul(Decimal.pow(1.001, getRcLevel(114)))
 
         //Power modifiers
         player.s.singularityPointsToGet = player.s.singularityPointsToGet.pow(buyableEffect("sb", 104))

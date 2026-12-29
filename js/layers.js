@@ -174,6 +174,7 @@
         player.gain = player.gain.mul(player.i.preOTFMult)
         player.gain = player.gain.mul(player.co.cores.point.effect[0])
         if (hasUpgrade("ep2", 1)) player.gain = player.gain.mul(upgradeEffect("ep2", 1))
+        if (typeof getRcLevel === "function" && getRcLevel(112) > 0) player.gain = player.gain.mul(Decimal.pow(1.1, getRcLevel(112)))
 
         // POWER MODIFIERS
         if (hasUpgrade("bi", 11)) player.gain = player.gain.pow(1.1)

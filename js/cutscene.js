@@ -6872,6 +6872,42 @@
                 { text: "Feel free to explore.", portrait: "resources/akash.png"}, 
             ]
         },
+        "RM-Start": {
+            type: "normal",
+            background: "linear-gradient(135deg, #2b0b12 0%, #160c28 50%, #0b162e 100%)",
+            portrait: "resources/secret.png",
+            music: "music/marcel.mp3",
+            trigger() { return player.rmg && player.rmg.rmgStarted },
+            dialogue: [
+                { text: "As the four seals break, a rift starts to open up." },
+                { text: "You step inside and find yourself standing on a grid of empty tiles." },
+                { text: "What is this place...? Everything here feels like Revolution Idl- I mean rarities.", portrait: "resources/player.png" },
+                { text: "Well, this is Universe η.", portrait: "resources/secret.png" },
+                { text: "Here, the energy is useless unless you refine it with rarities.", portrait: "resources/secret.png" },
+                { text: "So I just combine rarities over and over?", portrait: "resources/player.png" },
+                { text: "If only it were that simple.", portrait: "resources/secret.png" },
+                { text: "Timewalls, cards, and weird probabilities await those who climb too fast.", portrait: "resources/secret.png" },
+                { text: "I'm used to waiting by now.", portrait: "resources/player.png" },
+                { text: "Then start spawning. Let's see how far up you can climb.", portrait: "resources/secret.png" },
+            ],
+        },
+        "RM-Remerge": {
+            type: "normal",
+            background: "linear-gradient(135deg, #4a0404 0%, #1a0612 55%, #0a040c 100%)",
+            portrait: "resources/secret.png",
+            music: "music/marcel.mp3",
+            trigger() { return player.rmg && player.rmg.reMergePoints.gt(0) },
+            dialogue: [
+                { text: "A shockwave sweeps across the grid, resetting your rarities back to nothing." },
+                { text: "Wait... where did all those rarities go! Even the upgrades are gone!", portrait: "resources/player.png" },
+                { text: "That is how Re-merging works. You reset your board for re-merge points.", portrait: "resources/secret.png" },
+                { text: "But... my Automation layer didn't reset?", portrait: "resources/player.png" },
+                { text: "Why would I reset that? Do you want to click \"Spawn\" manually again?", portrait: "resources/secret.png" },
+                { text: "Fair point.", portrait: "resources/player.png" },
+                { text: "Every re-merge point makes you stronger, until the softcaps start.", portrait: "resources/secret.png" },
+                { text: "Of course there are softcaps...", portrait: "resources/player.png" },
+            ],
+        },
     },
     clickables: {
         11: {

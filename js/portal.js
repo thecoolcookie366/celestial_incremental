@@ -794,6 +794,23 @@
                 return look
             }
         },
+        502: {
+            title() {return player.uni.RM.paused ? "PAUSED<br>▶" : "UNPAUSED<br>⏸"},
+            canClick: true,
+            unlocked() {return uniShown("RM")},
+            onClick() {
+                pauseUniverse("RM")
+            },
+            style() {
+                let look = {width: "200px", minHeight: "50px", border: "3px solid rgba(0,0,0,0.2)", borderRadius: "0 0 12px 12px", color: "white"}
+                if (player.uni.RM.paused) {
+                    look.background = "linear-gradient(45deg, #4a0000, #000000, #00004a)"
+                } else {
+                    look.background = "linear-gradient(45deg, #b30000, #4b0082, #0000b3)"
+                }
+                return look
+            }
+        },
     },
     hotkeys: [
         {
@@ -945,6 +962,12 @@
                                 ], {width: "200px", height: "47px", borderBottom: "3px solid #9e649e"}],
                                 ["clickable", 501],
                             ], () => {return uniShown("UD") ? {width: "200px", height: "100px", background: "#de8cde", border: "3px solid #9e649e", borderRadius: "15px", margin: "5px"} : {display: "none !important"}}],
+                            ["style-column", [
+                                ["style-column", [
+                                    ["raw-html", "Universe η", {color: "white", fontSize: "20px", fontFamily: "monospace"}],
+                                ], {width: "200px", height: "47px", borderBottom: "3px solid #800080"}],
+                                ["clickable", 502],
+                            ], () => {return uniShown("RM") ? {width: "200px", height: "100px", background: "linear-gradient(45deg, #ff0000, #000000, #0000ff)", border: "3px solid #800080", borderRadius: "15px", margin: "5px"} : {display: "none !important"}}],
                         ]],
                     ], {background: "rgba(0,0,0,0.3)", border: "3px solid white", borderRadius: "15px", padding: "10px"}],
                 ],

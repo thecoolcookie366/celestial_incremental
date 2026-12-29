@@ -44,6 +44,8 @@
 
 		"Ordinal/ordinal.js", "Ordinal/markup.js",
 
+		"Rarity Merging/merging.js", "Rarity Merging/refinery.js", "Rarity Merging/cards.js", "Rarity Merging/refiner.js",
+
 		"Hall of Celestials/multiverseMap.js",
 	],
 
@@ -221,6 +223,18 @@ function updateStyles() {
 			break;
 		case "rc":
 			layerBG = "radial-gradient(circle, #253a44, #0a0d11)"
+			break;
+		case "rmg":
+			layerBG = "linear-gradient(135deg, #2b0912 0%, #0e0a1a 50%, #09132e 100%)"
+			break;
+		case "rr":
+			layerBG = "radial-gradient(circle, #383838 0%, #121212 100%)"
+			break;
+		case "rmc":
+			layerBG = "linear-gradient(135deg, #332609 0%, #24142c 55%, #0d0914 100%)"
+			break;
+		case "rmf":
+			layerBG = "linear-gradient(135deg, #072d38 0%, #161842 55%, #0a0817 100%)"
 			break;
 		case "tad":
 			if (player.subtabs["tad"]["Tabs"] == "Domain") layerBG = "linear-gradient(0deg, #b2d8d8)"
@@ -1053,6 +1067,9 @@ function updateStyles() {
 			case "UZ":
 				sideBG = "linear-gradient(135deg, #000000ff 0%, #200010ff 50%, #000000ff 100%)"
 				break;	
+			case "RM":
+				sideBG = "linear-gradient(135deg, #2b0b12 0%, #160c28 50%, #0b162e 100%)"
+				break;
 			default:
 				sideBG = "#0b0b0b"
 				break;

@@ -490,11 +490,9 @@ addUniverse("RB", {
     name: "Universe θ<br>Rainbow",
     symbol: "θ",
     tree: [
-        ["rb01", "rb02", "rb03"],
-        ["rb04", "rb05", "rb06"],
-        ["rb07", "rb08", "rb09"],
-        ["rb10", "rb11", "rb12"],
-        ["rb13", "rb14"],
+        ["rb01"], ["rb02"], ["rb03"], ["rb04"], ["rb05"], ["rb06"], ["rb07"],
+        ["rb08"], ["rb09"], ["rb10"], ["rb11"], ["rb12"], ["rb13"], ["rb14"],
+        ["rb15"], ["rb16"], ["rb17"], ["rb18"], ["rb19"], ["rb20"], ["rb21"],
     ],
     nodeStyle() {
         let style = {

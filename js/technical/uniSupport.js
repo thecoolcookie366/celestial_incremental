@@ -485,3 +485,32 @@ addUniverse("RM", {
     uniShown() { return true && !player.sma.inStarmetalChallenge }, // cookie, do you know what you're doing? - cookie
     disabled() { return false }
 })
+
+addUniverse("RB", {
+    name: "Universe θ<br>Rainbow",
+    symbol: "θ",
+    tree: [
+        ["rb01", "rb02", "rb03"],
+        ["rb04", "rb05", "rb06"],
+        ["rb07", "rb08", "rb09"],
+        ["rb10", "rb11", "rb12"],
+        ["rb13", "rb14"],
+    ],
+    nodeStyle() {
+        let style = {
+            background: "linear-gradient(90deg, #ff2a2a, #ff7b00, #ffee00, #00e640, #00e5ff, #3b4dff, #b5179e, #ff70a6)",
+            backgroundOrigin: "border-box",
+            borderColor: "#ffffff",
+            color: "#ffffff",
+            textShadow: "0 1px 3px rgba(0,0,0,0.9)",
+        }
+        if (player.universe == "RB") {
+            style.outline = "2px solid white"
+            style.outlineOffset = "-2px"
+            style.borderWidth = "5px"
+        }
+        return style
+    },
+    uniShown() { return false && !player.sma.inStarmetalChallenge },
+    disabled() { return false }
+}) 

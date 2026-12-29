@@ -46,6 +46,8 @@
 
 		"Rarity Merging/merging.js", "Rarity Merging/refinery.js", "Rarity Merging/cards.js", "Rarity Merging/refiner.js",
 
+		"Stuff/rainbow.js",
+
 		"Hall of Celestials/multiverseMap.js",
 	],
 

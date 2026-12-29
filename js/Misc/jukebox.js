@@ -668,7 +668,7 @@ addLayer("jukebox", {
             description: "Akash",
             img: "resources/music/akash.png",
             file: "music/akashCutscene.mp3",
-            unlocked() {return false},
+            unlocked() {return player.points.layer >= 1.79e+308},
         },
     },
     microtabs: {

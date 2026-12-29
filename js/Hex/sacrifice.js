@@ -300,7 +300,7 @@ addLayer("hsa", {
         ], {maxWidth: "800px"}],
         ["blank", "25px"],
     ],
-    layerShown() { return inChallenge("hrm", 14)}, // Decides if this node is shown or not.
+    layerShown() { return inChallenge("hrm", 14) || player.points.layer >= 1.79e+308 }, // Decides if this node is shown or not.
     hotkeys: [
         {
             key: "s", 

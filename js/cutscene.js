@@ -6908,6 +6908,36 @@
                 { text: "Of course there are softcaps...", portrait: "resources/player.png" },
             ],
         },
+        "RM-Cards": {
+            type: "normal",
+            background: "linear-gradient(135deg, #332609 0%, #24142c 55%, #0d0914 100%)",
+            portrait: "resources/secret.png",
+            music: "music/marcel.mp3",
+            trigger() { return player.rmg && hasUpgrade("rmg", 61) },
+            dialogue: [
+                { text: "A deck of infinite cards materialize out of thin air." },
+                { text: "Okay what even are these??", portrait: "resources/player.png" },
+                { text: "Every card you get, it boosts your progress.", portrait: "resources/secret.png" },
+                { text: "Common, Rare, Epic... even something else.", portrait: "resources/secret.png" },
+                { text: "And what happens if I get too many?", portrait: "resources/player.png" },
+                { text: "Then you will reach ### #####.", portrait: "resources/secret.png" },
+            ],
+        },
+        "RM-Refiner": {
+            type: "normal",
+            background: "linear-gradient(135deg, #072d38 0%, #161842 55%, #0a0817 100%)",
+            portrait: "resources/secret.png",
+            music: "music/marcel.mp3",
+            trigger() { return player.rmc && player.rmc.unlockedRs },
+            dialogue: [
+                { text: "The Legendary card dissapears, making a 4th node." },
+                { text: "A Refiner? What even is a Refiner?", portrait: "resources/player.png" },
+                { text: "It lets you refine rarities into #### ##########.", portrait: "resources/secret.png" },
+                { text: "Each milestone lets you sit for longer.", portrait: "resources/secret.png" },
+                { text: "Wait... what does that fifth milestone do?", portrait: "resources/player.png" },
+                { text: "You won't need it anymore once everything goes up on its own.", portrait: "resources/secret.png" },
+            ],
+        },
     },
     clickables: {
         11: {

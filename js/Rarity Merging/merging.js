@@ -86,7 +86,9 @@ function getRmgSpawnCooldown() {
 }
 
 function getRmgReMergeBoost() {
-    const rmExp = 1.5 + (typeof getRcLevel === "function" ? getRcLevel(109) * 0.05 : 0)
+    const lv109 = typeof getRcLevel === "function" ? getRcLevel(109) : 0
+    const eff109 = lv109 <= 10 ? lv109 : 10 + Math.pow(lv109 - 10, 0.35) * 2
+    const rmExp = Math.min(4, 1.5 + eff109 * 0.05)
     let boost = player.rmg.reMergePoints.add(1).pow(rmExp)
     if (boost.gt(1000)) {
         boost = boost.div(1000).pow(0.25).mul(1000)
@@ -626,7 +628,11 @@ addLayer("rmg", {
         },
         71: {
             title: "This changes everything...",
-            description() { return `You can now draw cards in bulk. Nice reference, right? It's based on the square root of refine points.<br>Currently: ${formatWhole(getRcBulkAmount())}x` },
+            description() {
+                const b = getRcBulkAmount()
+                return `You can now draw cards in bulk. Nice reference, right? It's based on the square root of refine points.<br>Currently: ${formatWhole(b)}x${b.gt(1000) ? " (softcapped)" : ""}`
+            },
+
             cost: new Decimal(1),
             unlocked() { return typeof hasRmfMilestone === "function" && hasRmfMilestone(4) },
             currencyDisplayName: "re-re-merge points", currencyInternalName: "reReMergePoints", currencyLayer: "rmg",

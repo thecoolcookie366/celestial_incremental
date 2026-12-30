@@ -7,7 +7,17 @@ const RC_CARDS = {
     106: { rarity: "Common", passive: true, name: "The Card Inflation", symbol: "⇄", desc: (lv) => `Draw cards ${Math.min(45, lv * 1.5)}% faster` },
     107: { rarity: "Common", passive: true, name: "The Tier Boost", symbol: "◈", desc: (lv) => `+${lv * 3}% merge points per rarity tier` },
     108: { rarity: "Common", passive: true, name: "The Slot Boost", symbol: "⊞", desc: (lv) => `+${lv * 5}% automation shards per filled slot in the rarity grid` },
-    109: { rarity: "Common", passive: true, name: "The Re-Booster", symbol: "≈", desc: (lv) => `Makes re-merge stronger (^${formatSimple(1.5 + lv * 0.05, 2)})` },
+    109: {
+        rarity: "Common",
+        passive: true,
+        name: "The Re-Booster",
+        symbol: "≈",
+        desc: (lv) => {
+            const eff = lv <= 10 ? lv : 10 + Math.pow(lv - 10, 0.35) * 2
+            const exp = Math.min(4, 1.5 + eff * 0.05)
+            return `Makes re-merge stronger by ^${formatSimple(exp, 2)} (${exp >= 4 ? " hardcapped" : ""})`
+        },
+    },
     110: { rarity: "Common", passive: true, name: "The Rare Booster", symbol: "⚄", desc: (lv) => `+${formatSimple(Math.min(15, lv * 0.3), 1)}% Rare card chances` },
     111: { rarity: "Common", passive: true, name: "The Epic Booster", symbol: "❖", desc: (lv) => `+${formatSimple(Math.min(8, lv * 0.15), 2)}% Epic card chances` },
     112: { rarity: "Common", passive: true, name: "The Celestial Boost", symbol: "✦", desc: (lv) => `${format(Decimal.pow(1.1, lv), 3)}x Celestial Points` },
@@ -121,11 +131,19 @@ function getRcDrawCooldown() {
 function getRcBulkAmount() {
     if (!hasUpgrade("rmg", 71) || !player.rmf) return new Decimal(1)
     const rp = player.rmf.refinePoints || new Decimal(0)
-    if (hasUpgrade("rmg", 81)) return rp.mul(2).floor().max(1)
-    let root = 2
-    if (hasUpgrade("rmg", 73)) root = 1.25
-    else if (hasUpgrade("rmg", 72)) root = 1.5
-    return rp.pow(1 / root).floor().max(1)
+    let bulk
+    if (hasUpgrade("rmg", 81)) {
+        bulk = rp.mul(2)
+    } else {
+        let root = 2
+        if (hasUpgrade("rmg", 73)) root = 1.25
+        else if (hasUpgrade("rmg", 72)) root = 1.5
+        bulk = rp.pow(1 / root)
+    }
+    if (bulk.gt(1000)) {
+        bulk = bulk.div(1000).pow(0.4).mul(1000)
+    }
+    return bulk.floor().max(1)
 }
 
 function triggerRcCard(id) {
@@ -295,9 +313,9 @@ const RC_CLICKABLES = {
         onClick() {
             const bulkDec = getRcBulkAmount()
             const bulkNum = bulkDec.min(1e9).toNumber()
-            const luckMult = getRcLevel(505) > 0 ? 1.77 : 1
-            const rareChance = (24 + Math.min(15, getRcLevel(110) * 0.3)) * luckMult
-            const epicChance = (9 + Math.min(8, getRcLevel(111) * 0.15)) * luckMult
+            const luckMult = getRcLevel(505) > 0 ? 1.15 : 1
+            const rareChance = Math.min(30, (18 + Math.min(6, getRcLevel(110) * 0.15)) * luckMult)
+            const epicChance = Math.min(10, (3 + Math.min(3, getRcLevel(111) * 0.1)) * luckMult)
             const legChance = getRcLevel(401) > 0 ? 0 : 2
             const cPool = [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]
             const rPool = [201, 202, 203, 204, 205, 206, 207]
